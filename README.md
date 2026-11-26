@@ -313,3 +313,5 @@ Projet réalisé dans le cadre du cours **Coder avec l'IA Générative** à l'EP
 **Stack choisie** : React + Vite + Tailwind CSS + Leaflet + Zustand  
 **Approche** : Développement 100% assisté par IA avec révision et validation humaine  
 **APIs** : OpenStreetMap (Overpass + Nominatim) — entièrement gratuites
+#   G o o d m a p s  
+ 
