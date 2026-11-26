@@ -1,5 +1,5 @@
 // Carte d'un lieu dans la liste
-import { MapPin, Phone, Globe, Heart, X, Wheelchair } from 'lucide-react'
+import { MapPin, Phone, Globe, Heart, X } from 'lucide-react'
 import { useAppStore } from '../store/useAppStore'
 import StarRating from './StarRating'
 import clsx from 'clsx'

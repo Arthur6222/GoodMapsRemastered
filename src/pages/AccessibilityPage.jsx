@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import { useAppStore } from '../store/useAppStore'
 import { useAccessibility } from '../hooks/useAccessibility'
-import { ArrowLeft, Eye, Volume2, MousePointer2, Contrast, Type, Wheelchair } from 'lucide-react'
+import { ArrowLeft, Eye, Volume2, MousePointer2, Contrast, Type, Accessibility } from 'lucide-react'
 import clsx from 'clsx'
 
 export default function AccessibilityPage() {
@@ -51,7 +51,7 @@ export default function AccessibilityPage() {
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-xl bg-primary-50 dark:bg-primary-900/20 flex items-center justify-center">
-                  <Wheelchair size={20} className="text-primary-600" aria-hidden="true" />
+                  <Accessibility size={20} className="text-primary-600" aria-hidden="true" />
                 </div>
                 <div>
                   <h2 className="font-semibold text-surface-900 dark:text-surface-100 text-sm">

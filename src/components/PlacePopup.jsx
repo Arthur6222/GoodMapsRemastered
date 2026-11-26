@@ -1,5 +1,5 @@
 // Popup d'info dans la carte
-import { Phone, Globe, MapPin, Clock, Heart, ExternalLink, Wheelchair } from 'lucide-react'
+import { Phone, Globe, MapPin, Clock, Heart, ExternalLink } from 'lucide-react'
 import { useAppStore } from '../store/useAppStore'
 import clsx from 'clsx'
 import StarRating from './StarRating'
