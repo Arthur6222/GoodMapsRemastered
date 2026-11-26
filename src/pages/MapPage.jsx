@@ -6,8 +6,9 @@ import MapView from '../components/MapView'
 import Sidebar from '../components/Sidebar'
 import LocateButton from '../components/LocateButton'
 import { usePlaces } from '../hooks/usePlaces'
+import { useGeolocation } from '../hooks/useGeolocation'
 import { useAppStore } from '../store/useAppStore'
-import { ZoomIn, ZoomOut, Layers } from 'lucide-react'
+import { MapPin, Loader2 } from 'lucide-react'
 
 export default function MapPage() {
   const { handleSearch } = usePlaces()
@@ -98,7 +99,8 @@ function AccessibilityQuickToggle() {
 }
 
 function WelcomeOverlay() {
-  const { locate, isLocating } = { locate: () => {}, isLocating: false } // Simplifié - géré par useGeolocation
+  const { locate, isLocating } = useGeolocation()
+  const { setUserLocation } = useAppStore()
 
   return (
     <div
@@ -117,9 +119,26 @@ function WelcomeOverlay() {
         <p className="text-sm text-surface-500 mb-6">
           Découvrez les meilleurs endroits autour de vous selon vos envies.
         </p>
-        <p className="text-xs text-surface-400">
-          Autorisez l'accès à votre localisation pour commencer l'exploration.
-        </p>
+        <div className="flex flex-col gap-2.5">
+          <button
+            onClick={() => locate(false)}
+            disabled={isLocating}
+            className="w-full flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-5 py-3 rounded-xl font-semibold text-sm transition-colors shadow-pill disabled:opacity-60"
+          >
+            {isLocating ? (
+              <Loader2 size={18} className="animate-spin" aria-hidden="true" />
+            ) : (
+              <MapPin size={18} aria-hidden="true" />
+            )}
+            {isLocating ? 'Localisation en cours...' : 'Autoriser ma position'}
+          </button>
+          <button
+            onClick={() => setUserLocation({ lat: 48.8566, lon: 2.3522 })}
+            className="w-full px-5 py-2.5 rounded-xl text-sm font-medium text-surface-600 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-700 transition-colors"
+          >
+            Explorer Paris par défaut
+          </button>
+        </div>
       </div>
     </div>
   )

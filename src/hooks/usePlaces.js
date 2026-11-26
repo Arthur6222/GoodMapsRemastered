@@ -6,6 +6,8 @@ import { useCallback, useEffect } from 'react'
 import toast from 'react-hot-toast'
 import { CATEGORIES } from '../constants/categories'
 
+const EMPTY_PLACES = []
+
 export function usePlaces() {
   const {
     userLocation,
@@ -24,7 +26,7 @@ export function usePlaces() {
     setError,
   } = useAppStore()
 
-  const { data: places = [], isLoading, error, refetch } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ['places', selectedCategory?.id, userLocation?.lat, userLocation?.lon, searchRadius, filters],
     queryFn: () =>
       searchPlaces({
@@ -36,10 +38,9 @@ export function usePlaces() {
       }),
     enabled: !!(selectedCategory && userLocation),
     staleTime: 3 * 60 * 1000,
-    onError: (err) => {
-      toast.error(err.message || 'Erreur lors de la recherche')
-    },
   })
+
+  const places = data ?? EMPTY_PLACES
 
   useEffect(() => {
     setPlaces(places)
@@ -51,6 +52,9 @@ export function usePlaces() {
 
   useEffect(() => {
     setError(error)
+    if (error) {
+      toast.error(error.message || 'Erreur lors de la recherche')
+    }
   }, [error, setError])
 
   const handleSearch = useCallback(
